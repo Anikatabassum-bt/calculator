@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautiful Calculator</title>
+<style>
+  /* Body Styling */
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #fce4ef, #f9edf4);
+
+
+    font-family: 'Arial', sans-serif;
+  }
+
+  /* Calculator Container */
+  .calculator {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    padding: 20px;
+    width: 300px;
+  }
+
+  /* Display */
+  .display {
+    width: 100%;
+    height: 60px;
+    border-radius: 10px;
+    background: #f3f3f3;
+    margin-bottom: 20px;
+    font-size: 2em;
+    text-align: right;
+    padding: 10px;
+    box-sizing: border-box;
+    color: #333;
+  }
+
+  /* Buttons Grid */
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+  }
+
+  /* Buttons Style */
+  .buttons button {
+    padding: 20px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  /* Number Buttons */
+  .buttons button.number {
+    background: #fbdfcf;
+    color: #333;
+  }
+
+  /* Operator Buttons */
+  .buttons button.operator {
+    background: #efa768;
+    color: #fff;
+  }
+
+  /* Clear Button */
+  .buttons button.clear {
+    background: #6b435a;
+    color: #fff;
+  }
+
+  /* Equal Button */
+  .buttons button.equal {
+    background: #30e2eb;
+    color: #fff;
+    grid-column: span 2;
+  }
+
+  /* Hover effect */
+  .buttons button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <input type="text" class="display" id="display" disabled placeholder="0">
+  <div class="buttons">
+    <button class="clear" onclick="clearDisplay()">C</button>
+    <button class="operator" onclick="appendOperator('%')">%</button>
+    <button class="operator" onclick="appendOperator('/')">/</button>
+    <button class="operator" onclick="appendOperator('*')">*</button>
+
+    <button class="number" onclick="appendNumber('7')">7</button>
+    <button class="number" onclick="appendNumber('8')">8</button>
+    <button class="number" onclick="appendNumber('9')">9</button>
+    <button class="operator" onclick="appendOperator('-')">-</button>
+
+    <button class="number" onclick="appendNumber('4')">4</button>
+    <button class="number" onclick="appendNumber('5')">5</button>
+    <button class="number" onclick="appendNumber('6')">6</button>
+    <button class="operator" onclick="appendOperator('+')">+</button>
+
+    <button class="number" onclick="appendNumber('1')">1</button>
+    <button class="number" onclick="appendNumber('2')">2</button>
+    <button class="number" onclick="appendNumber('3')">3</button>
+    
+
+    <button class="number" onclick="appendNumber('0')">0</button>
+    <button class="number" onclick="appendNumber('.')">.</button>
+    <button class="equal" style="grid-column: span 2;" onclick="calculateResult()">=</button>
+
+
+    
+  </div>
+</div>
+
+<script>
+  const display = document.getElementById('display');
+
+  function appendNumber(num) {
+    if(display.value === "0" && num !== ".") {
+      display.value = num;
+    } else {
+      display.value += num;
+    }
+  }
+
+  function appendOperator(op) {
+    if(display.value === "" || /[+\-*/%]$/.test(display.value)) return;
+    display.value += op;
+  }
+
+  function clearDisplay() {
+    display.value = "";
+  }
+
+  function calculateResult() {
+    try {
+      display.value = eval(display.value);
+    } catch {
+      display.value = "Error";
+    }
+  }
+</script>
+
+</body>
+</html>
+
+    
